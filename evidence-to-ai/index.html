@@ -922,45 +922,62 @@ body.edit-mode #edit-toolbar { display: flex; }
 .p12-feat-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
   flex: 1;
   justify-content: space-between;
 }
+/* Lights-off default state for inactive rows */
 .p12-feat {
+  --p12-c: #1f6f50;
+  --p12-bg: rgba(31,111,80,0.08);
+  --p12-glow: rgba(31,111,80,0.22);
   display: grid;
-  grid-template-columns: 36px 1fr 20px;
+  grid-template-columns: 52px 1fr 22px;
   align-items: center;
-  gap: 12px;
-  padding: 13px 16px;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.52);
-  border: 1px solid rgba(26,46,31,0.13);
-  border-left: 4px solid rgba(26,46,31,0.18);
+  gap: 14px;
+  padding: 11px 15px 11px 11px;
+  border-radius: 12px;
+  background: rgba(26,46,31,0.035);
+  border: 1.5px solid rgba(26,46,31,0.1);
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  opacity: 0.34;
+  filter: saturate(0.22);
+  transform: scale(0.985);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   text-align: left;
 }
+.p12-feat[data-theme="0"] { --p12-c: #1f6f50; --p12-bg: rgba(31,111,80,0.09); --p12-glow: rgba(31,111,80,0.24); }
+.p12-feat[data-theme="1"] { --p12-c: #b87914; --p12-bg: rgba(184,121,20,0.10); --p12-glow: rgba(184,121,20,0.25); }
+.p12-feat[data-theme="2"] { --p12-c: #1e5a96; --p12-bg: rgba(30,90,150,0.09); --p12-glow: rgba(30,90,150,0.24); }
+.p12-feat[data-theme="3"] { --p12-c: #a84b31; --p12-bg: rgba(168,75,49,0.09); --p12-glow: rgba(168,75,49,0.24); }
+
 .p12-feat:hover {
-  background: rgba(255,255,255,0.88);
-  border-color: rgba(201,154,62,0.55);
+  opacity: 0.78;
+  filter: saturate(0.75);
 }
+/* Lights-on active state */
 .p12-feat.active {
-  background: #fffdf8;
-  border-color: rgba(201,154,62,0.65);
-  border-left: 4px solid var(--amber);
-  transform: translateX(4px);
-  box-shadow: 0 8px 22px rgba(26,46,31,0.08);
+  opacity: 1;
+  filter: saturate(1);
+  background: #ffffff;
+  border-color: var(--p12-c);
+  transform: translateX(7px) scale(1);
+  box-shadow: 0 10px 26px var(--p12-glow);
 }
 .p12-feat-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: var(--p12-c);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-en, Georgia, serif);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
-  color: rgba(26,46,31,0.38);
   line-height: 1;
-  transition: color 0.25s ease;
-}
-.p12-feat.active .p12-feat-num {
-  color: var(--amber);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
 }
 .p12-feat-title {
   font-family: var(--font-serif);
@@ -970,16 +987,20 @@ body.edit-mode #edit-toolbar { display: flex; }
   line-height: 1.25;
   margin-bottom: 3px;
 }
+.p12-feat.active .p12-feat-title {
+  color: var(--p12-c);
+}
 .p12-feat-desc {
   font-size: 14.5px;
   line-height: 1.45;
   color: #4f5c53;
 }
 .p12-feat-arrow {
-  font-size: 16px;
-  color: var(--amber);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--p12-c);
   opacity: 0;
-  transform: translateX(-4px);
+  transform: translateX(-5px);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .p12-feat.active .p12-feat-arrow {
@@ -987,24 +1008,33 @@ body.edit-mode #edit-toolbar { display: flex; }
   transform: translateX(0);
 }
 
-/* Right service mockup stage */
+/* Right service mockup stage synced with active theme color */
 .p12-stage {
+  --p12-c: #1f6f50;
+  --p12-soft: rgba(31,111,80,0.10);
   display: flex;
   flex-direction: column;
   background: #fbfaf7;
-  border: 1.5px solid rgba(26,46,31,0.18);
+  border: 2px solid var(--p12-c);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 14px 32px rgba(26,46,31,0.09);
+  box-shadow: 0 14px 32px rgba(26,46,31,0.11);
   min-height: 0;
+  transition: border-color 0.3s ease;
 }
+.p12-stage[data-theme="0"] { --p12-c: #1f6f50; --p12-soft: rgba(31,111,80,0.11); }
+.p12-stage[data-theme="1"] { --p12-c: #b87914; --p12-soft: rgba(184,121,20,0.12); }
+.p12-stage[data-theme="2"] { --p12-c: #1e5a96; --p12-soft: rgba(30,90,150,0.11); }
+.p12-stage[data-theme="3"] { --p12-c: #a84b31; --p12-soft: rgba(168,75,49,0.11); }
+
 .p12-stage-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 11px 18px;
-  background: var(--ink);
-  color: #f5f1e8;
+  background: var(--p12-c);
+  color: #fff;
+  transition: background 0.3s ease;
 }
 .p12-stage-title {
   display: flex;
@@ -1015,20 +1045,20 @@ body.edit-mode #edit-toolbar { display: flex; }
   letter-spacing: 0.04em;
 }
 .p12-stage-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--amber);
+  background: #fff;
 }
 .p12-stage-badge {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 3px 12px;
   border-radius: 999px;
-  background: rgba(201,154,62,0.22);
-  color: #f4d38a;
-  border: 1px solid rgba(201,154,62,0.55);
-  letter-spacing: 0.04em;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.55);
+  letter-spacing: 0.05em;
 }
 .p12-stage-body {
   position: relative;
@@ -1055,7 +1085,7 @@ body.edit-mode #edit-toolbar { display: flex; }
 .p12-prompt {
   align-self: flex-end;
   max-width: 88%;
-  background: var(--ink);
+  background: var(--p12-c);
   color: #fff;
   padding: 10px 16px;
   border-radius: 14px 14px 3px 14px;
@@ -1066,14 +1096,14 @@ body.edit-mode #edit-toolbar { display: flex; }
 .p12-prompt-lbl {
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: rgba(244,211,138,0.9);
+  color: rgba(255,255,255,0.82);
   display: block;
   margin-bottom: 2px;
 }
 .p12-card {
   flex: 1;
   background: #fff;
-  border: 1.5px solid rgba(201,154,62,0.5);
+  border: 1.5px solid var(--p12-c);
   border-radius: 12px;
   padding: 15px 17px;
   display: flex;
@@ -1107,8 +1137,8 @@ body.edit-mode #edit-toolbar { display: flex; }
   font-weight: 700;
   padding: 4px 11px;
   border-radius: 999px;
-  background: var(--ink);
-  color: #f4d38a;
+  background: var(--p12-c);
+  color: #fff;
   letter-spacing: 0.04em;
 }
 .p12-list-item {
@@ -1176,16 +1206,16 @@ body.edit-mode #edit-toolbar { display: flex; }
 .p12-cite-core {
   padding: 12px 10px;
   border-radius: 10px;
-  background: var(--ink);
-  color: #f5f1e8;
+  background: var(--p12-c);
+  color: #fff;
   text-align: center;
-  border: 1.5px solid var(--amber);
+  border: 1.5px solid rgba(255,255,255,0.45);
 }
 .p12-cite-arr {
   text-align: center;
   font-size: 16px;
   font-weight: 700;
-  color: var(--amber);
+  color: var(--p12-c);
 }
 .p12-mini-row {
   display: grid;
@@ -1227,7 +1257,7 @@ body.edit-mode #edit-toolbar { display: flex; }
 }
 .p12-dot-btn.active {
   width: 38px;
-  background: var(--amber);
+  background: var(--p12-c);
 }
 
 .p16-lexi-caption {
@@ -1290,8 +1320,8 @@ body.edit-mode #edit-toolbar { display: flex; }
       <!-- Bottom Typographic Colophon (No AI pill!) -->
       <div style="border-top:1px solid rgba(245,241,232,0.16);padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;">
         <div>
-          <div style="font-family:var(--font-serif);font-size:22px;font-weight:700;color:#faf7f0;letter-spacing:0.06em;">陳永祥</div>
-          <div style="font-size:15px;color:#b7c5ba;margin-top:4px;">飛資得醫學資訊　資深業務經理</div>
+          <div style="font-family:var(--font-serif);font-size:22px;font-weight:700;color:#faf7f0;letter-spacing:0.06em;">陳永祥 先生</div>
+          <div style="font-size:15px;color:#b7c5ba;margin-top:4px;">飛資得醫學資訊　業務經理</div>
         </div>
         <div style="font-size:12px;color:rgba(245,241,232,0.52);text-align:right;line-height:1.5;">
           馬偕醫學教育部、未央智健康基金會 主辦<br>台北馬偕紀念醫院 平安樓 15 樓階梯講堂
@@ -2034,61 +2064,134 @@ body.edit-mode #edit-toolbar { display: flex; }
   </div>
 
   <div class="p12-grid">
-    <!-- Left: 從期刊到書架 四大功能 -->
+    <!-- Left: 從期刊到書架 四大功能 (01 查館藏, 02 我的借閱, 03 看期刊, 04 深度分析) -->
     <div class="p12-left">
       <div class="p12-left-head">
         <span class="p12-left-kicker">從期刊到書架</span>
-        <span class="p12-left-hint">點選左側切換右側示意</span>
+        <span class="p12-left-hint">點選左側開燈切換右側示意</span>
       </div>
       <div class="p12-feat-list">
-        <div class="p12-feat active" data-idx="0" onclick="selectP12Feature(0, true)">
+        <div class="p12-feat active" data-idx="0" data-theme="0" onclick="selectP12Feature(0, true)">
           <div class="p12-feat-num">01</div>
-          <div>
-            <div class="p12-feat-title">看期刊</div>
-            <div class="p12-feat-desc">館內訂閱期刊的最新一期。</div>
-          </div>
-          <div class="p12-feat-arrow">→</div>
-        </div>
-        <div class="p12-feat" data-idx="1" onclick="selectP12Feature(1, true)">
-          <div class="p12-feat-num">02</div>
-          <div>
-            <div class="p12-feat-title">深度分析</div>
-            <div class="p12-feat-desc">一篇論文引用了哪些研究，又被哪些研究引用。</div>
-          </div>
-          <div class="p12-feat-arrow">→</div>
-        </div>
-        <div class="p12-feat" data-idx="2" onclick="selectP12Feature(2, true)">
-          <div class="p12-feat-num">03</div>
           <div>
             <div class="p12-feat-title">查館藏</div>
             <div class="p12-feat-desc">圖書館有沒有相關的書，在哪裡、現在能不能借。</div>
           </div>
           <div class="p12-feat-arrow">→</div>
         </div>
-        <div class="p12-feat" data-idx="3" onclick="selectP12Feature(3, true)">
-          <div class="p12-feat-num">04</div>
+        <div class="p12-feat" data-idx="1" data-theme="1" onclick="selectP12Feature(1, true)">
+          <div class="p12-feat-num">02</div>
           <div>
             <div class="p12-feat-title">我的借閱</div>
             <div class="p12-feat-desc">借閱中的書、到期日、預約與薦購進度。</div>
           </div>
           <div class="p12-feat-arrow">→</div>
         </div>
+        <div class="p12-feat" data-idx="2" data-theme="2" onclick="selectP12Feature(2, true)">
+          <div class="p12-feat-num">03</div>
+          <div>
+            <div class="p12-feat-title">看期刊</div>
+            <div class="p12-feat-desc">館內訂閱期刊的最新一期。</div>
+          </div>
+          <div class="p12-feat-arrow">→</div>
+        </div>
+        <div class="p12-feat" data-idx="3" data-theme="3" onclick="selectP12Feature(3, true)">
+          <div class="p12-feat-num">04</div>
+          <div>
+            <div class="p12-feat-title">深度分析</div>
+            <div class="p12-feat-desc">一篇論文引用了哪些研究，又被哪些研究引用。</div>
+          </div>
+          <div class="p12-feat-arrow">→</div>
+        </div>
       </div>
     </div>
 
-    <!-- Right: 個別服務示意圖 -->
-    <div class="p12-stage">
+    <!-- Right: 個別服務示意圖 (Synced Color Theme) -->
+    <div class="p12-stage" id="p12-stage" data-theme="0">
       <div class="p12-stage-bar">
         <div class="p12-stage-title">
           <span class="p12-stage-dot"></span>
           <span>AI 助理 × MMH Library MCP 服務示意</span>
         </div>
-        <span class="p12-stage-badge" id="p12-stage-badge">01 / 04 看期刊</span>
+        <span class="p12-stage-badge" id="p12-stage-badge">01 / 04 查館藏</span>
       </div>
 
       <div class="p12-stage-body">
-        <!-- Panel 0: 看期刊 -->
+        <!-- Panel 0: 01 查館藏 -->
         <div class="p12-panel active" data-panel="0">
+          <div class="p12-prompt">
+            <span class="p12-prompt-lbl">使用者提問</span>
+            圖書館有內科學或臨床抗生素治療的書嗎？
+          </div>
+          <div class="p12-card">
+            <div class="p12-card-top">
+              <div>
+                <div class="p12-card-h">館藏即時查詢結果</div>
+                <div class="p12-card-meta">AI 透過 MCP 直連館藏系統，即時回傳館別、索書號與架上狀態</div>
+              </div>
+              <span class="p12-btn-pill">即時館藏</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div class="p12-list-item">
+                <div>
+                  <div style="font-weight:700;font-size:14.5px;">Harrison's Principles of Internal Medicine（第 21 版）</div>
+                  <div class="p12-list-sub">館別：醫學圖書館三樓 · 索書號：WB 115 H318</div>
+                </div>
+                <span class="p12-status-ok">在架可借</span>
+              </div>
+              <div class="p12-list-item">
+                <div>
+                  <div style="font-weight:700;font-size:14.5px;">臨床抗生素治療手冊（最新修訂版）</div>
+                  <div class="p12-list-sub">館別：醫學圖書館二樓 · 索書號：QV 350 L56</div>
+                </div>
+                <span class="p12-status-warn">已借出 · 預計 12/28 到期</span>
+              </div>
+            </div>
+            <div style="font-size:12.5px;color:#5f6c63;border-top:1px solid #ece7dc;padding-top:8px;">
+              借出的書，AI 會直接告訴你預計歸還到期日，不必反覆查館藏網頁。
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1: 02 我的借閱 -->
+        <div class="p12-panel" data-panel="1">
+          <div class="p12-prompt">
+            <span class="p12-prompt-lbl">使用者提問</span>
+            我借的醫學書哪本快到期了？
+          </div>
+          <div class="p12-card">
+            <div class="p12-card-top">
+              <div>
+                <div class="p12-card-h">個人借閱與服務進度</div>
+                <div class="p12-card-meta">OAuth 登入驗證後，即時查詢個人借閱、預約與薦購狀態</div>
+              </div>
+              <span class="p12-btn-pill">個人紀錄</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="p12-list-item" style="border-color:rgba(201,154,62,0.55);background:#fdf8ec;">
+                <div>
+                  <div style="font-weight:700;">實證醫學臨床實務手冊</div>
+                  <div class="p12-list-sub">到期日：2026/12/26（3 天後到期）· 無罰款</div>
+                </div>
+                <span class="p12-status-warn">即將到期</span>
+              </div>
+              <div class="p12-list-item">
+                <div>
+                  <div style="font-weight:700;">臨床研究設計與生物統計</div>
+                  <div class="p12-list-sub">到期日：2027/01/12 · 借閱中</div>
+                </div>
+                <span class="p12-status-ok">正常借閱</span>
+              </div>
+            </div>
+            <div class="p12-mini-row">
+              <div class="p12-mini-pill"><strong>預約狀態：</strong>1 本已到館（醫學圖書館櫃檯取書）</div>
+              <div class="p12-mini-pill"><strong>薦購進度：</strong>1 件審核處理中</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: 03 看期刊 -->
+        <div class="p12-panel" data-panel="2">
           <div class="p12-prompt">
             <span class="p12-prompt-lbl">使用者提問</span>
             JAMA 最新一期有什麼臨床研究文章？
@@ -2127,8 +2230,8 @@ body.edit-mode #edit-toolbar { display: flex; }
           </div>
         </div>
 
-        <!-- Panel 1: 深度分析 -->
-        <div class="p12-panel" data-panel="1">
+        <!-- Panel 3: 04 深度分析 -->
+        <div class="p12-panel" data-panel="3">
           <div class="p12-prompt">
             <span class="p12-prompt-lbl">使用者提問</span>
             幫我分析這篇肺炎治療指引的參考文獻和後續研究
@@ -2149,7 +2252,7 @@ body.edit-mode #edit-toolbar { display: flex; }
               </div>
               <div class="p12-cite-arr">→</div>
               <div class="p12-cite-core">
-                <div style="font-size:11px;letter-spacing:0.08em;color:#f4d38a;margin-bottom:4px;">目標論文</div>
+                <div style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.82);margin-bottom:4px;">目標論文</div>
                 <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;line-height:1.35;">社區型肺炎<br>治療指引</div>
               </div>
               <div class="p12-cite-arr">→</div>
@@ -2161,93 +2264,20 @@ body.edit-mode #edit-toolbar { display: flex; }
             </div>
           </div>
         </div>
-
-        <!-- Panel 2: 查館藏 -->
-        <div class="p12-panel" data-panel="2">
-          <div class="p12-prompt">
-            <span class="p12-prompt-lbl">使用者提問</span>
-            圖書館有內科學或臨床抗生素治療的書嗎？
-          </div>
-          <div class="p12-card">
-            <div class="p12-card-top">
-              <div>
-                <div class="p12-card-h">館藏即時查詢結果</div>
-                <div class="p12-card-meta">AI 透過 MCP 直連館藏系統，即時回傳館別、索書號與架上狀態</div>
-              </div>
-              <span class="p12-btn-pill">即時館藏</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:9px;">
-              <div class="p12-list-item">
-                <div>
-                  <div style="font-weight:700;font-size:14.5px;">Harrison's Principles of Internal Medicine（第 21 版）</div>
-                  <div class="p12-list-sub">館別：醫學圖書館三樓 · 索書號：WB 115 H318</div>
-                </div>
-                <span class="p12-status-ok">在架可借</span>
-              </div>
-              <div class="p12-list-item">
-                <div>
-                  <div style="font-weight:700;font-size:14.5px;">臨床抗生素治療手冊（最新修訂版）</div>
-                  <div class="p12-list-sub">館別：醫學圖書館二樓 · 索書號：QV 350 L56</div>
-                </div>
-                <span class="p12-status-warn">已借出 · 預計 12/28 到期</span>
-              </div>
-            </div>
-            <div style="font-size:12.5px;color:#5f6c63;border-top:1px solid #ece7dc;padding-top:8px;">
-              借出的書，AI 會直接告訴你預計歸還到期日，不必反覆查館藏網頁。
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 3: 我的借閱 -->
-        <div class="p12-panel" data-panel="3">
-          <div class="p12-prompt">
-            <span class="p12-prompt-lbl">使用者提問</span>
-            我借的醫學書哪本快到期了？
-          </div>
-          <div class="p12-card">
-            <div class="p12-card-top">
-              <div>
-                <div class="p12-card-h">個人借閱與服務進度</div>
-                <div class="p12-card-meta">OAuth 登入驗證後，即時查詢個人借閱、預約與薦購狀態</div>
-              </div>
-              <span class="p12-btn-pill">個人紀錄</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <div class="p12-list-item" style="border-color:rgba(201,154,62,0.55);background:#fdf8ec;">
-                <div>
-                  <div style="font-weight:700;">實證醫學臨床實務手冊</div>
-                  <div class="p12-list-sub">到期日：2026/12/26（3 天後到期）· 無罰款</div>
-                </div>
-                <span class="p12-status-warn">即將到期</span>
-              </div>
-              <div class="p12-list-item">
-                <div>
-                  <div style="font-weight:700;">臨床研究設計與生物統計</div>
-                  <div class="p12-list-sub">到期日：2027/01/12 · 借閱中</div>
-                </div>
-                <span class="p12-status-ok">正常借閱</span>
-              </div>
-            </div>
-            <div class="p12-mini-row">
-              <div class="p12-mini-pill"><strong>預約狀態：</strong>1 本已到館（醫學圖書館櫃檯取書）</div>
-              <div class="p12-mini-pill"><strong>薦購進度：</strong>1 件審核處理中</div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div class="p12-stage-foot">
         <div class="p12-dots">
-          <button class="p12-dot-btn active" data-dot="0" onclick="selectP12Feature(0, true)" aria-label="看期刊"></button>
-          <button class="p12-dot-btn" data-dot="1" onclick="selectP12Feature(1, true)" aria-label="深度分析"></button>
-          <button class="p12-dot-btn" data-dot="2" onclick="selectP12Feature(2, true)" aria-label="查館藏"></button>
-          <button class="p12-dot-btn" data-dot="3" onclick="selectP12Feature(3, true)" aria-label="我的借閱"></button>
+          <button class="p12-dot-btn active" data-dot="0" onclick="selectP12Feature(0, true)" aria-label="查館藏"></button>
+          <button class="p12-dot-btn" data-dot="1" onclick="selectP12Feature(1, true)" aria-label="我的借閱"></button>
+          <button class="p12-dot-btn" data-dot="2" onclick="selectP12Feature(2, true)" aria-label="看期刊"></button>
+          <button class="p12-dot-btn" data-dot="3" onclick="selectP12Feature(3, true)" aria-label="深度分析"></button>
         </div>
         <span id="p12-cycle-note">mcp.lib.mmh.org.tw/mcp · 自動輪播中</span>
       </div>
     </div>
   </div>
-  <div class="source-note">資料來源：Ex Libris 知識庫；陽明交大圖書館 NYCU Library MCP（mcp.lib.nycu.edu.tw）。</div>
+  <div class="source-note">資料來源：Ex Libris 知識庫；參考陽明交大圖書館 NYCU Library MCP（mcp.lib.nycu.edu.tw）。</div>
 </section>
 
 
@@ -3449,7 +3479,6 @@ body.edit-mode #edit-toolbar { display: flex; }
         <button onclick="toggleOverview()" title="總覽目錄 (O)">目錄</button>
         <button onclick="togglePresenterMode()" title="簡報者模式 (P)">簡報者</button>
         <button id="btn-nav-edit" onclick="toggleEditMode()" title="文字編輯模式 (E)">編輯</button>
-        <button onclick="toggleDemoMode()" title="彩排模式 (D)">彩排</button>
         <button onclick="toggleFullscreen()" title="全螢幕 (F)">全螢幕</button>
       </nav>
     </div>
@@ -4001,7 +4030,7 @@ body.edit-mode #edit-toolbar { display: flex; }
   }
 
   /* P12: NYCU MCP Four Features Showcase */
-  const P12_LABELS = ["01 / 04 看期刊", "02 / 04 深度分析", "03 / 04 查館藏", "04 / 04 我的借閱"];
+  const P12_LABELS = ["01 / 04 查館藏", "02 / 04 我的借閱", "03 / 04 看期刊", "04 / 04 深度分析"];
   let p12AutoTimer = null;
 
   function selectP12Feature(idx, isManual) {
@@ -4025,6 +4054,8 @@ body.edit-mode #edit-toolbar { display: flex; }
       el.classList.toggle("active", Number(el.getAttribute("data-dot")) === idx);
     });
     if (badge && P12_LABELS[idx]) badge.textContent = P12_LABELS[idx];
+    const stage = document.getElementById("p12-stage");
+    if (stage) stage.setAttribute("data-theme", String(idx));
   }
   window.selectP12Feature = selectP12Feature;
 
@@ -4858,18 +4889,24 @@ body.edit-mode #edit-toolbar { display: flex; }
         setMqttStatus("現場互動已連線", true);
         if (isMobile) {
           mqttClient.subscribe(MQTT_NS + "/" + code + "/state");
+          requestCurrentState(code);
           resendMobileAnswer(code);
         } else {
           mqttClient.subscribe(MQTT_NS + "/" + code + "/hello");
           mqttClient.subscribe(MQTT_NS + "/" + code + "/ans");
           broadcastMqttState();
+          startStateHeartbeat();
         }
       });
+      mqttClient.on("offline", function () { mqttConnected = false; });
+      mqttClient.on("close", function () { mqttConnected = false; });
       mqttClient.on("message", function (topic, payload) {
         try {
           const msg = JSON.parse(payload.toString());
           if (isMobile && topic.endsWith("/state")) {
             handleMobileState(msg);
+          } else if (!isMobile && topic.endsWith("/hello")) {
+            scheduleHelloReply();
           } else if (!isMobile && topic.endsWith("/ans")) {
             if (msg.poll === "p2" || msg.poll === "p29") {
               pollState[msg.poll].answers[msg.uid] = { name: (msg.name || "匿名").slice(0, 12), choices: (msg.choices || []).slice(0, 2) };
@@ -4884,6 +4921,33 @@ body.edit-mode #edit-toolbar { display: flex; }
     } catch (e) {
       setMqttStatus("離線模式（可按 D 彩排）", false);
     }
+  }
+
+  let helloReplyTimer = null;
+  let stateHeartbeatTimer = null;
+
+  function scheduleHelloReply() {
+    if (helloReplyTimer || isPresenterChild) return;
+    helloReplyTimer = setTimeout(function () {
+      helloReplyTimer = null;
+      broadcastMqttState();
+    }, 250);
+  }
+
+  function startStateHeartbeat() {
+    if (stateHeartbeatTimer || isPresenterChild) return;
+    stateHeartbeatTimer = setInterval(function () {
+      if (mqttConnected && (currentSlide === 2 || currentSlide === 29 || currentSlide === 30)) {
+        broadcastMqttState();
+      }
+    }, 5000);
+  }
+
+  function requestCurrentState(code) {
+    if (!mqttConnected || !mqttClient) return;
+    try {
+      mqttClient.publish(MQTT_NS + "/" + code + "/hello", JSON.stringify({ uid: mobUid, ts: Date.now() }), { retain: false });
+    } catch (e) {}
   }
 
   function broadcastMqttState() {
@@ -4938,6 +5002,25 @@ body.edit-mode #edit-toolbar { display: flex; }
       enterMobPollScreen();
     }
     connectMqtt(mobCode, true);
+
+    let lastWakeSync = 0;
+    function onMobileWake() {
+      if (document.visibilityState === "hidden") return;
+      const now = Date.now();
+      if (now - lastWakeSync < 1200) return;
+      lastWakeSync = now;
+      if (mqttClient && mqttConnected) {
+        requestCurrentState(mobCode);
+        resendMobileAnswer(mobCode);
+      } else if (mqttClient && typeof mqttClient.reconnect === "function") {
+        try { mqttClient.reconnect(); } catch (e) {}
+      } else {
+        connectMqtt(mobCode, true);
+      }
+    }
+    document.addEventListener("visibilitychange", onMobileWake);
+    window.addEventListener("pageshow", onMobileWake);
+    window.addEventListener("focus", onMobileWake);
   }
 
   function submitMobName() {
@@ -4947,6 +5030,7 @@ body.edit-mode #edit-toolbar { display: flex; }
     mobName = val;
     try { localStorage.setItem("mackay_mob_name", mobName); } catch (e) {}
     enterMobPollScreen();
+    requestCurrentState(mobCode);
     resendMobileAnswer(mobCode);
   }
   window.submitMobName = submitMobName;
