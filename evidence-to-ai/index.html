@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>從實證到 AI：醫學圖書館如何協同建構智慧醫院的可信知識層</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,16 +45,23 @@ html, body {
 /* Stage Viewport Scaling (Exact 16:9 1280x720 canvas) */
 #stage-shell {
   position: fixed; inset: 0;
+  width: 100%; height: 100vh; height: 100dvh;
+  overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   background: #0d1710;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  touch-action: manipulation;
 }
 #deck-stage {
   position: relative;
+  flex: none;
   width: 1280px; height: 720px;
+  min-width: 1280px; min-height: 720px;
   transform-origin: center center;
   overflow: hidden;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
   background: var(--ink);
+  will-change: transform;
 }
 
 /* Slide Base */
@@ -4112,9 +4119,16 @@ body.edit-mode #edit-toolbar { display: flex; }
   /* ==================== 5. STAGE SCALING & NAVIGATION ==================== */
   function resizeStage() {
     const stage = document.getElementById("deck-stage");
+    const shell = document.getElementById("stage-shell");
     if (!stage) return;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const vv = window.visualViewport;
+    const cs = shell ? window.getComputedStyle(shell) : null;
+    const padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
+    const padY = cs ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) : 0;
+    const rawW = vv ? vv.width : (document.documentElement.clientWidth || window.innerWidth);
+    const rawH = vv ? vv.height : (document.documentElement.clientHeight || window.innerHeight);
+    const vw = Math.max(100, rawW - padX);
+    const vh = Math.max(100, rawH - padY);
     const scale = Math.min(vw / 1280, vh / 720);
     stage.style.transform = "scale(" + scale + ")";
   }
@@ -5731,6 +5745,37 @@ body.edit-mode #edit-toolbar { display: flex; }
   window.replayCurrentSlide = replayCurrentSlide;
 
   window.addEventListener("resize", resizeStage);
+  window.addEventListener("orientationchange", function () {
+    resizeStage();
+    setTimeout(resizeStage, 150);
+    setTimeout(resizeStage, 400);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", resizeStage);
+  }
+  (function initTouchSwipe() {
+    let sx = 0, sy = 0, st = 0, active = false;
+    document.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { active = false; return; }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "button" || tag === "input" || tag === "textarea" || tag === "a") { active = false; return; }
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      st = Date.now();
+      active = true;
+    }, { passive: true });
+    document.addEventListener("touchend", function (e) {
+      if (!active || !e.changedTouches.length) return;
+      active = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      const dt = Date.now() - st;
+      if (dt < 650 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+  })();
   window.addEventListener("DOMContentLoaded", function () {
     const params = new URLSearchParams(location.search);
     const joinCode = params.get("join");
